@@ -1,0 +1,34 @@
+.user-list {
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.user-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s;
+}
+
+.user-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.user-card h3 {
+  margin: 0 0 8px 0;
+  color: #333;
+}
+
+.user-card p {
+  margin: 4px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.user-card .company {
+  color: #1976d2;
+  font-weight: 500;
+}

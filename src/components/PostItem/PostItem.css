@@ -1,0 +1,30 @@
+.post-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s;
+}
+
+.post-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.post-title {
+  margin: 0 0 8px 0;
+  color: #764ba2;
+  text-transform: capitalize;
+}
+
+.post-body {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+.post-comments {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
