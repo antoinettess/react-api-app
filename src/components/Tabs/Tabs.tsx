@@ -2,6 +2,12 @@ import "./Tabs.css";
 
 export type Tab = "users" | "posts" | "comments";
 
+const TABS: { key: Tab; label: string }[] = [
+  { key: "users", label: "Пользователи" },
+  { key: "posts", label: "Посты" },
+  { key: "comments", label: "Комментарии" },
+];
+
 interface TabsProps {
   activeTab: Tab;
   onTabChange: (tab: Tab) => void;
@@ -10,24 +16,15 @@ interface TabsProps {
 export default function Tabs({ activeTab, onTabChange }: TabsProps) {
   return (
     <div className="tabs">
-      <button
-        className={activeTab === "users" ? "tab active" : "tab"}
-        onClick={() => onTabChange("users")}
-      >
-        Пользователи
-      </button>
-      <button
-        className={activeTab === "posts" ? "tab active" : "tab"}
-        onClick={() => onTabChange("posts")}
-      >
-        Посты
-      </button>
-      <button
-        className={activeTab === "comments" ? "tab active" : "tab"}
-        onClick={() => onTabChange("comments")}
-      >
-        Комментарии
-      </button>
+      {TABS.map((tab) => (
+        <button
+          key={tab.key}
+          className={activeTab === tab.key ? "tab active" : "tab"}
+          onClick={() => onTabChange(tab.key)}
+        >
+          {tab.label}
+        </button>
+      ))}
     </div>
   );
 }
