@@ -1,24 +1,29 @@
+import { API_BASE_URL } from "../../api/constants";
 import useFetch from "../../hooks/useFetch";
+import DataState from "../DataState";
 import PostItem from "../PostItem/PostItem";
 import "./PostList.css";
+import type { Post } from "../../api/types";
 
-export interface Post {
-  id: number;
-  title: string;
-  body: string;
-}
 export default function PostList() {
-  const { data, loading, error } = useFetch<Post[]>(
-    "https://jsonplaceholder.typicode.com/posts",
+  const { data, loading, error, refetch } = useFetch<Post[]>(
+    `${API_BASE_URL}/posts`,
   );
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
-  if (!data) return <p>Нет данных</p>;
+
   return (
-    <div className="post-list">
-      {data.map((post) => (
-        <PostItem key={post.id} post={post} />
-      ))}
-    </div>
+    <DataState
+      loading={loading}
+      error={error}
+      data={data}
+      emptyMessage="Нет постов"
+      onRetry={refetch}
+      render={(posts) => (
+        <div className="post-list">
+          {posts.map((post) => (
+            <PostItem key={post.id} post={post} />
+          ))}
+        </div>
+      )}
+    />
   );
 }

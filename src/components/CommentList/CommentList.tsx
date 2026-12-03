@@ -1,12 +1,8 @@
+import { API_BASE_URL } from "../../api/constants";
 import useFetch from "../../hooks/useFetch";
+import DataState from "../DataState";
 import "./CommentList.css";
-
-interface Comment {
-  id: number;
-  name: string;
-  email: string;
-  body: string;
-}
+import type { Comment } from "../../api/types";
 
 interface CommentListProps {
   postId?: number;
@@ -14,21 +10,29 @@ interface CommentListProps {
 
 export default function CommentList({ postId }: CommentListProps) {
   const url = postId
-    ? `https://jsonplaceholder.typicode.com/comments?postId=${postId}`
-    : "https://jsonplaceholder.typicode.com/comments";
-  const { data, loading, error } = useFetch<Comment[]>(url);
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
-  if (!data) return <p>Нет данных</p>;
+    ? `${API_BASE_URL}/comments?postId=${postId}`
+    : `${API_BASE_URL}/comments`;
+
+  const { data, loading, error, refetch } = useFetch<Comment[]>(url);
+
   return (
-    <div className="comment-list">
-      {data.map((comment) => (
-        <div className="comment-card" key={comment.id}>
-          <h3 className="comment-name">{comment.name}</h3>
-          <p className="comment-email">{comment.email}</p>
-          <p className="comment-body"> {comment.body}</p>
+    <DataState
+      loading={loading}
+      error={error}
+      data={data}
+      emptyMessage="Нет комментариев"
+      onRetry={refetch}
+      render={(comments) => (
+        <div className="comment-list">
+          {comments.map((comment) => (
+            <div className="comment-card" key={comment.id}>
+              <h3 className="comment-name">{comment.name}</h3>
+              <p className="comment-email">{comment.email}</p>
+              <p className="comment-body">{comment.body}</p>
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      )}
+    />
   );
 }
